@@ -184,3 +184,8 @@ export const deleteComment = (commentId: number) => {
 export const addFeedback = (data: { content: string }) => {
   return http<Result>('post', '/feedback/addFeedback', { params: data })
 }
+
+/** 全文搜索 */
+export const search = (keyword: string) => {
+  return http<Result>('get', '/search', { params: { keyword } })
+}

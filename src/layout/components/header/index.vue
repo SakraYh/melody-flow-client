@@ -37,7 +37,9 @@ watch(
 watch(
   () => route.query,
   (newValue) => {
-    if (newValue.query) {
+    if (newValue.keyword) {
+      searchText.value = newValue.keyword as string
+    } else if (newValue.query) {
       searchText.value = newValue.query as string
     }
   },
@@ -49,7 +51,7 @@ watch(
     <button class="flex relative w-60" @click="router.push('/')">
       <img src="\logo.svg" alt="logo" class="w-10 h-10 ml-2" />
       <span class="ml-3 text-2xl font-bold flex justify-center items-center"
-        >Vibe Music</span
+        >MelodyFlow</span
       >
     </button>
     <!-- 输入框和头像 -->
@@ -64,7 +66,7 @@ watch(
           type="text"
           class="mt-0.5 w-64 text-sm pl-8 pr-2 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-300 focus:w-80 search-bg"
           placeholder="搜索..."
-          @keyup.enter="router.push('/library?query=' + searchText)"
+          @keyup.enter="router.push('/search?keyword=' + searchText)"
         />
       </div>
       <button @click="toggleMode">

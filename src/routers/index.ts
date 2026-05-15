@@ -45,6 +45,10 @@ const router = createRouter({
       component: () => import('@/pages/like/index.vue'),
     },
     {
+      path: '/search',
+      component: () => import('@/pages/search/index.vue'),
+    },
+    {
       path: '/user',
       component: () => import('@/pages/user/index.vue'),
     },

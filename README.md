@@ -1,196 +1,137 @@
-# Vibe Music Client 🎵
+# MelodyFlow Client
 
-## 介绍 📖
+基于 Vue 3 + TypeScript 构建的在线音乐流媒体平台用户端，提供音乐发现、播放、收藏和社交互动体验。
 
-**Vibe Music Client** 是一款基于 **Vue 3**、**Vite 5**、**Pinia**、**Tailwind
-CSS** 和 **Element Plus**
-开发的现代化 Web 音乐播放器。本项目旨在提供美观、流畅且功能丰富的音乐播放体验，后端服务由
-**Vibe Music Server** 提供支持。
+## 技术栈
 
-_（本项目界面设计借鉴了
-[KMMusicPlayer/GlassMusicPlayer](https://github.com/XiangZi7/GlassMusicPlayer)
-开源项目）_
+| 类别 | 技术 |
+|------|------|
+| 前端框架 | Vue 3.5 (Composition API) |
+| 类型支持 | TypeScript 5.6 |
+| 构建工具 | Vite 6 |
+| 状态管理 | Pinia 2.3 |
+| UI 组件库 | Element Plus 2.9 |
+| CSS 框架 | Tailwind CSS 3.4 |
+| 音频播放 | ArtPlayer 5.2 |
+| HTTP 客户端 | Axios |
+| 路由 | Vue Router 4 |
 
-## 主要特性 ✨
+## 功能特性
 
-本项目根据用户角色提供不同的功能：
+### 游客模式
+- 浏览歌曲、歌手、歌单
+- 全文搜索（歌曲/歌手/歌单）
+- 音乐在线播放（播放/暂停/进度/音量控制）
+- 深色/浅色模式切换
 
-### 游客 (未登录)
+### 用户模式
+- 邮箱验证码注册与登录
+- 个人信息编辑、头像上传
+- 个性化音乐推荐
+- 收藏歌曲和歌单
+- 歌曲/歌单评论与互动
+- 歌曲下载
 
-- **浏览音乐内容**: 可以浏览歌曲、歌手、歌单等。
-- **音乐搜索与播放**: 可以通过关键词搜索音乐，并进行播放操作（支持核心播放控制）。
-- **界面**: 支持暗黑模式切换。
+## 环境要求
 
-### 用户 (需注册/登录)
+- Node.js >= 18.12.0
+- pnpm >= 7
 
-- **包含游客所有功能**
-- **用户认证**: 提供注册、登录、注销功能。
-- **个人信息管理**: 编辑个人资料（如昵称、简介）并更换头像。
-- **个性化推荐**: 基于用户的听歌历史和偏好，获取个性化音乐推荐。
-- **评论与互动**: 对歌曲、歌单发表评论，并可以点赞。
-- **内容管理**: 收藏喜爱的歌曲和歌单。
-- **歌曲下载**: 支持将歌曲下载到本地。
+## 快速开始
 
-## 技术栈 🛠️
+### 1. 安装依赖
 
-- **前端框架**: [Vue 3](https://vuejs.org/)
-- **构建工具**: [Vite 5](https://vitejs.dev/)
-- **状态管理**: [Pinia](https://pinia.vuejs.org/)
-- **UI 库**: [Element Plus](https://element-plus.org/)
-- **CSS 框架**: [Tailwind CSS](https://tailwindcss.com/)
-- **语言**: TypeScript
+```bash
+pnpm install
+```
 
-## 系统需求 ⚙️
+### 2. 配置后端地址
 
-- **Node.js**: `>=18.12.0`
-- **pnpm**: `>=7`
+```bash
+# 复制环境变量模板
+cp .env.development .env.development.local
+```
 
-## 代码仓库 ⭐
+编辑 `.env.development.local`：
 
-- [GitHub 代码仓库](https://github.com/Alex-LiSun/vibe-music-client)
+```env
+VITE_APP_BASE_API = 'http://localhost:8080'
+```
 
-## 安装与启动 🚀
+> 请确保 MelodyFlow Server 后端服务已启动。
 
-1.  **克隆项目**
+### 3. 启动开发服务器
 
-    ```bash
-    git clone https://github.com/Alex-LiSun/vibe-music-client.git
-    cd vibe-music-client
-    ```
+```bash
+pnpm dev
+```
 
-2.  **安装依赖** (推荐使用 `pnpm`)
+### 4. 构建生产版本
 
-    ```bash
-    pnpm install
-    ```
+```bash
+pnpm build        # 生产环境
+pnpm build:test   # 测试环境
+pnpm preview      # 预览构建结果
+```
 
-3.  **配置环境变量**
+## 项目脚本
 
-    - 复制 `.env.development` 文件并重命名为 `.env.development.local`
-      (推荐) 或直接修改 `.env.development`。
-    - 修改文件中的 `VITE_APP_BASE_API` 为你本地运行或部署的 **Vibe Music
-      Server** 后端服务地址。
+| 命令 | 说明 |
+|------|------|
+| `pnpm dev` | 启动开发服务器 |
+| `pnpm build` | 构建生产版本 |
+| `pnpm preview` | 预览生产构建 |
+| `pnpm lint` | ESLint 代码检查 |
+| `pnpm lint:fix` | ESLint 自动修复 |
+| `pnpm format` | Prettier 格式化 |
+| `pnpm type-check` | TypeScript 类型检查 |
 
-    ```env
-    # .env.development.local
+## 项目结构
 
-    # Vibe Music Server API 地址 (示例)
-    # 请确保替换为你的实际后端服务地址和端口
-    VITE_APP_BASE_API = 'http://localhost:8080'
-    ```
+```
+src/
+├── api/            # API 接口封装
+├── assets/         # 静态资源
+├── components/     # 公共组件
+├── layout/         # 布局组件（Header、Sidebar）
+├── pages/          # 页面组件
+│   ├── index/      # 首页
+│   ├── library/    # 曲库
+│   ├── artist/     # 歌手
+│   ├── playlist/   # 歌单
+│   ├── search/     # 全文搜索
+│   ├── like/       # 我的喜欢
+│   └── user/       # 个人中心
+├── routers/        # 路由配置
+├── store/          # Pinia 状态管理
+└── utils/          # 工具函数
+```
 
-    - **注意**: 启动前端应用前，请确保你的 `Vibe Music Server`
-      后端服务已经成功配置、启动并正在运行。
+## 常见问题
 
-4.  **启动开发服务器**
+**启动报错？**
+- 确认 Node.js 和 pnpm 版本满足要求
+- 检查 `pnpm install` 是否有错误
+- 确认 `.env.development.local` 中后端地址配置正确
 
-    ```bash
-    pnpm dev
-    ```
+**API 无法访问？**
+- 确认 MelodyFlow Server 已启动且运行正常
+- 检查后端地址和端口配置是否正确
+- 查看浏览器 Network 面板中的请求状态和 CORS 错误
+- 检查防火墙或代理设置
 
-    启动后，访问浏览器中显示的本地地址即可。
+**页面样式异常？**
+- 清除浏览器缓存后重试
+- 确认 Tailwind CSS 和 Element Plus 依赖已正确安装
 
-5.  **构建项目**
+## 后端依赖
 
-    ```bash
-    # 构建生产环境
-    pnpm build
+本项目依赖 [MelodyFlow Server](https://github.com/your-username/melody-flow-server) 提供后端 API 支持。请先启动后端服务再运行前端。
 
-    # 构建测试环境
-    pnpm build:test
-    ```
+## 许可证
 
-6.  **预览构建结果**
+MIT License
 
-    ```bash
-    # 预览生产环境构建
-    pnpm preview
+## 免责声明
 
-    # 预览测试环境构建
-    pnpm preview:test
-    ```
-
-## 项目脚本 📜
-
-- `pnpm dev`: 启动开发服务器。
-- `pnpm build`: 构建生产版本。
-- `pnpm preview`: 本地预览生产版本。
-- `pnpm build:test`: 构建测试版本。
-- `pnpm preview:test`: 本地预览测试版本。
-- `pnpm lint`: 使用 ESLint 检查代码规范。
-- `pnpm lint:fix`: 使用 ESLint 自动修复代码规范问题。
-- `pnpm format`: 使用 Prettier 格式化代码。
-- `pnpm type-check`: 使用 vue-tsc 进行 TypeScript 类型检查。
-
-## 项目演示 📺
-
-视频地址：[https://www.bilibili.com/video/BV1tKJ8z8E6z/]
-
-## 项目截图 📷
-
-![登录界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_login.png)
-![推荐界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_home.png)
-![歌曲推荐界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_recommended.png)
-![曲库界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_song_library.png)
-![歌手列表界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_artist.png)
-![歌手详情界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_artist_detail.png)
-![歌单列表界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_playlist.png)
-![歌单详情界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_playlist_detail.png)
-![歌单评论界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_playlist_comment.png)
-![我的喜欢界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_favourite.png)
-![歌曲播放界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_song_play.png)
-![个人中心界面](https://github.com/Alex-LiSun/vibe-music-client/blob/main/img/client_profile.png)
-
-## 项目后台接口 🧩
-
-本项目的前端界面依赖自建的后端服务 **Vibe Music Server**
-来提供所有的业务逻辑和数据接口。
-
-- 请确保你已经按照 **Vibe Music Server**
-  项目的说明文档成功部署并运行了后端服务。
-- 后端仓库地址: [https://github.com/Alex-LiSun/vibe-music-server]
-
-## 免责声明 ⚠️
-
-**Vibe Music Client**
-项目仅供学习和技术研究使用。应用内展示的所有音乐内容、用户数据等均由您自行部署和管理的
-**Vibe Music Server**
-后端服务提供。请在遵守相关国家和地区的法律法规以及版权政策的前提下使用。
-
-- **请勿用于任何商业用途。**
-- 对于因使用本项目（包括其依赖的 **Vibe Music Server**
-  后端服务）而可能产生的任何直接或间接问题、数据安全风险、版权纠纷或经济损失，项目作者不承担任何责任。
-- 用户需自行承担所有使用风险，包括确保后端服务的数据来源合法合规。
-
-在您使用本软件前，请仔细阅读并理解本免责声明。继续使用即表示您同意本声明的所有条款。
-
-## 许可证 📄
-
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
-
-## 贡献 ❤️
-
-欢迎各种形式的贡献，包括提交 Issue、Pull Request 或提出建议！
-
-## 常见问题 (FAQ) ❓
-
-- **启动时遇到错误怎么办？**
-
-  - 请确保您的 Node.js 和 pnpm 版本满足 [系统需求](#系统需求-⚙️)。
-  - 检查 `pnpm install` 过程中是否有报错信息。
-  - 确认 `.env.development.local` 或 `.env.development` 中的 `VITE_APP_BASE_API`
-    配置是否正确，并且对应的后端 API 服务已成功运行。
-
-- **如何切换主题？**
-
-  - 通常在应用的设置或侧边栏菜单中可以找到主题切换选项（例如亮色/暗色模式）。请根据应用内的指引操作。
-
-- **API 无法访问？**
-  - 首先确认你的 **Vibe Music Server**
-    后端服务是否已经按照其文档正确启动，并且正在运行。
-  - 检查你在 `.env.development.local` 或 `.env.development` 文件中配置的
-    `VITE_APP_BASE_API` 地址和端口是否与后端服务实际监听的地址和端口一致。
-  - 检查浏览器开发者工具的网络(Network)选项卡，看看前端发起的 API 请求是否收到了正确的响应，或者是否有 CORS
-    (跨域资源共享) 相关的错误。
-  - 检查操作系统的防火墙或任何网络代理设置，确保没有阻止从前端到后端的网络连接。
-  - 查阅 **Vibe Music Server** 的运行日志，寻找可能的错误信息。
+本项目仅供学习和技术研究使用，请勿用于商业用途。使用本项目所产生的任何数据安全风险、版权纠纷或经济损失，项目作者不承担任何责任。

@@ -1,12 +1,12 @@
 {
-  "name": "vibe-music-client",
+  "name": "melody-flow-client",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Vibe Music",
+  "description": "MelodyFlow - 在线音乐流媒体平台客户端",
   "author": {
-    "name": "Alex LiSun",
-    "email": "vibe_music_service@163.com"
+    "name": "MelodyFlow",
+    "email": "melodyflow@example.com"
   },
   "scripts": {
     "dev": "vite",
